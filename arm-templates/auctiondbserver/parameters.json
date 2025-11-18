@@ -1,0 +1,93 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "serverName": {
+            "value": "auctiondbserver"
+        },
+        "location": {
+            "value": "southcentralus"
+        },
+        "serverEdition": {
+            "value": "Burstable"
+        },
+        "vCores": {
+            "value": 1
+        },
+        "storageSizeGB": {
+            "value": 20
+        },
+        "haEnabled": {
+            "value": "Disabled"
+        },
+        "firewallRules": {
+            "value": {
+                "rules": [
+                    {
+                        "name": "AllowAllAzureServicesAndResourcesWithinAzureIps_2025-5-5_15-57-3",
+                        "endIPAddress": "0.0.0.0",
+                        "startIPAddress": "0.0.0.0"
+                    },
+                    {
+                        "name": "ClientIPAddress_2025-5-5_15-56-22",
+                        "startIPAddress": "201.92.79.216",
+                        "endIPAddress": "201.92.79.216"
+                    }
+                ]
+            }
+        },
+        "backupRetentionDays": {
+            "value": 7
+        },
+        "geoRedundantBackup": {
+            "value": "Disabled"
+        },
+        "availabilityZone": {
+            "value": ""
+        },
+        "vmName": {
+            "value": "Standard_B1ms"
+        },
+        "storageIops": {
+            "value": 0
+        },
+        "storageAutogrow": {
+            "value": "Enabled"
+        },
+        "acceleratedLogs": {
+            "value": "Disabled"
+        },
+        "autoIoScaling": {
+            "value": "Enabled"
+        },
+        "guid": {
+            "value": "f6cd2a8bc46b4cbfb2d5b17413f28737"
+        },
+        "serverParameters": {
+            "value": []
+        },
+        "apiVersion": {
+            "value": "2024-12-30"
+        },
+        "storageRedundancy": {
+            "value": "LocalRedundancy"
+        },
+        "network": {
+            "value": {
+                "publicNetworkAccess": "Enabled"
+            }
+        },
+        "tags": {
+            "value": {}
+        },
+        "administratorLogin": {
+            "value": "auctionuser"
+        },
+        "administratorLoginPassword": {
+            "value": "replace-by-your-pwd"
+        },
+        "version": {
+            "value": "8.0.21"
+        }
+    }
+}

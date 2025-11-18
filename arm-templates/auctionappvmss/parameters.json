@@ -1,0 +1,179 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "location": {
+            "value": "eastus"
+        },
+        "osDiskType": {
+            "value": "Premium_LRS"
+        },
+        "virtualNetworkId": {
+            "value": "/subscriptions/9734ed68-621d-47ed-babd-269110dbacb1/resourceGroups/1-6f843c63-playground-sandbox/providers/Microsoft.Network/virtualNetworks/vnet-eastus"
+        },
+        "virtualNetworkName": {
+            "value": "vnet-eastus"
+        },
+        "networkSecurityGroups": {
+            "value": [
+                {
+                    "name": "basicNsgvnet-eastus-nic01",
+                    "id": "/subscriptions/9734ed68-621d-47ed-babd-269110dbacb1/resourceGroups/1-6f843c63-playground-sandbox/providers/Microsoft.Network/networkSecurityGroups/basicNsgvnet-eastus-nic01",
+                    "rules": [
+                        {
+                            "name": "Tcp",
+                            "properties": {
+                                "priority": 300,
+                                "protocol": "Tcp",
+                                "access": "Allow",
+                                "direction": "Inbound",
+                                "sourceAddressPrefix": "*",
+                                "sourcePortRange": "*",
+                                "destinationAddressPrefix": "*",
+                                "destinationPortRange": "80"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "networkInterfaceConfigurations": {
+            "value": [
+                {
+                    "name": "vnet-eastus-nic01",
+                    "primary": true,
+                    "subnetId": "/subscriptions/9734ed68-621d-47ed-babd-269110dbacb1/resourceGroups/1-6f843c63-playground-sandbox/providers/Microsoft.Network/virtualNetworks/vnet-eastus/subnets/snet-eastus-1",
+                    "applicationGatewayBackendAddressPools": [],
+                    "loadBalancerBackendAddressPools": [
+                        {
+                            "id": "[resourceId('Microsoft.Network/loadBalancers/backendAddressPools', parameters('loadBalancerName'), parameters('backendPoolName'))]"
+                        }
+                    ],
+                    "applicationSecurityGroups": [],
+                    "loadBalancerInboundNatPools": [],
+                    "enableAcceleratedNetworking": false,
+                    "nsgName": "basicNsgvnet-eastus-nic01",
+                    "nsgId": "/subscriptions/9734ed68-621d-47ed-babd-269110dbacb1/resourceGroups/1-6f843c63-playground-sandbox/providers/Microsoft.Network/networkSecurityGroups/basicNsgvnet-eastus-nic01",
+                    "pipName": ""
+                }
+            ]
+        },
+        "backendPoolName": {
+            "value": "bepool"
+        },
+        "loadBalancerName": {
+            "value": "auctionapplb"
+        },
+        "loadbalancingRuleFrontEndPort": {
+            "value": 80
+        },
+        "loadbalancingRuleBackendEndPort": {
+            "value": 80
+        },
+        "loadbalancingRuleProtocol": {
+            "value": "Tcp"
+        },
+        "InboundNATRuleFrontEndPortRangeStart": {
+            "value": 50000
+        },
+        "vmName": {
+            "value": "auctionappvmss"
+        },
+        "virtualMachineScaleSetName": {
+            "value": "auctionappvmss"
+        },
+        "instanceCount": {
+            "value": "2"
+        },
+        "instanceSize": {
+            "value": "Standard_D2s_v3"
+        },
+        "platformFaultDomainCount": {
+            "value": "1"
+        },
+        "scaleInPolicy": {
+            "value": {
+                "rules": [
+                    "Default"
+                ],
+                "forceDeletion": false
+            }
+        },
+        "upgradePolicy": {
+            "value": "Manual"
+        },
+        "hibernationEnabled": {
+            "value": false
+        },
+        "adminUsername": {
+            "value": "auctionuser"
+        },
+        "adminPassword": {
+            "value": "replace-by-your-pwd"
+        },
+        "healthExtensionProtocol": {
+            "value": "http"
+        },
+        "healthExtensionPort": {
+            "value": 80
+        },
+        "healthExtensionRequestPath": {
+            "value": "/api/products"
+        },
+        "autoRepairsPolicyEnabled": {
+            "value": false
+        },
+        "gracePeriod": {
+            "value": "PT10M"
+        },
+        "autoRepairsAction": {
+            "value": "Replace"
+        },
+        "vnetLocation": {
+            "value": "eastus"
+        },
+        "vnetExtendedLocation": {
+            "value": {}
+        },
+        "vnetVirtualNetworkName": {
+            "value": "vnet-eastus"
+        },
+        "vnetResourceGroupName": {
+            "value": "1-6f843c63-playground-sandbox"
+        },
+        "vnetDeploymentName": {
+            "value": "network-interface-associated-virtual-network-20250508150054"
+        },
+        "vnetNatGatewaysWithNewPublicIpAddress": {
+            "value": []
+        },
+        "vnetNatGatewaysWithoutNewPublicIpAddress": {
+            "value": []
+        },
+        "vnetNatGatewayPublicIpAddressesNewNames": {
+            "value": []
+        },
+        "vnetNetworkSecurityGroupsNew": {
+            "value": []
+        },
+        "vnetProperties": {
+            "value": {
+                "subnets": [
+                    {
+                        "name": "snet-eastus-1",
+                        "properties": {
+                            "addressPrefixes": [
+                                "172.18.0.0/24"
+                            ]
+                        }
+                    }
+                ],
+                "addressSpace": {
+                    "addressPrefixes": [
+                        "172.18.0.0/16"
+                    ]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,8 @@
+secrets/
+keys/
+bin
+include
+lib
+lib64
+pyenv.cfg
+terraform
